@@ -102,7 +102,7 @@ function togglePanel() {
 const PANEL_DESIGN_W = 388;
 function panelDims() {
   const wa = screen.getPrimaryDisplay().workArea;
-  const W = Math.round(Math.max(380, Math.min(680, wa.width * 0.26)));
+  const W = Math.round(Math.max(400, Math.min(680, wa.width * 0.26)));
   const H = Math.round(Math.min(wa.height - 60, W * 2.32));
   return { wa, W, H };
 }
