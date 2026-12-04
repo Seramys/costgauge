@@ -21,7 +21,10 @@ func runServe() { runServeMode(true) }
 
 // runBackend 仅启动本地只读服务、不打开任何窗口，供 Electron 外壳拉起。
 // 启动后向 stdout 打印 CG_PORT=<port> 供外壳读取。
-func runBackend() { runServeMode(false) }
+// backendMode 置真：窗口与托盘由 Electron 外壳负责，后端不再自建（否则会出现两个托盘图标）。
+func runBackend() { backendMode = true; runServeMode(false) }
+
+var backendMode bool
 
 func runServeMode(open bool) {
 	a := NewApp()

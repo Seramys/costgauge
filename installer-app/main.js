@@ -7,8 +7,9 @@ const { spawn, execFile, execFileSync } = require('child_process');
 let win = null;
 const IS_PACKAGED = app.isPackaged;
 const ARGS = process.argv.slice(1);
-const IS_UNINSTALL = ARGS.includes('--uninstall');
-const IS_SILENT = ARGS.includes('--install-silent');
+const ARGJOIN = process.argv.join(' ');
+const IS_UNINSTALL = ARGS.includes('--uninstall') || ARGJOIN.includes('--uninstall');
+const IS_SILENT = ARGS.includes('--install-silent') || ARGJOIN.includes('--install-silent');
 
 const PAYLOAD = process.env.CG_PAYLOAD || (IS_PACKAGED
   ? path.join(process.resourcesPath, 'payload')
@@ -111,7 +112,12 @@ ipcMain.handle('default-dir', () => {
 
 function argVal(name) { const i = ARGS.indexOf(name); return i >= 0 ? ARGS[i + 1] : null; }
 
+const __lock = app.requestSingleInstanceLock();
+if (!__lock) { app.quit(); }
+app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } });
+
 app.whenReady().then(async () => {
+  if (!__lock) return;
   if (IS_SILENT) {
     const dir = argVal('--dir') || 'D:\\Program Files\\CostGauge';
     const r = await doInstall({ dir, desktop: ARGS.includes('--desktop'), autostart: ARGS.includes('--autostart') }, () => {});

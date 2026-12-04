@@ -60,8 +60,10 @@ func (a *App) startup(ctx context.Context) {
 	currentApp = a
 	loadDesktopSettings()
 	pricing.Init(config.Dir())
-	showMainWindowWhenReady()
-	startTray(a)
+	if !backendMode { // 作为 Electron 后端运行时，窗口/托盘由外壳提供，后端不再自建
+		showMainWindowWhenReady()
+		startTray(a)
+	}
 	startAutoScan()
 }
 
