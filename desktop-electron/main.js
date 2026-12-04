@@ -33,14 +33,26 @@ function startBackend() {
 
 const icoPath = () => path.join(__dirname, 'appicon.ico');
 
+const DESIGN_W = 1440; // 设计基准宽度：整页按 窗口宽/1440 等比缩放，任何屏比例一致
+function applyZoom() {
+  if (!mainWin || mainWin.isDestroyed()) return;
+  try {
+    const w = mainWin.getContentSize()[0] || DESIGN_W;
+    const z = Math.max(0.5, Math.min(1.7, w / DESIGN_W));
+    mainWin.webContents.setZoomFactor(z);
+  } catch (e) {}
+}
+
 function createMain() {
   mainWin = new BrowserWindow({
-    width: 1440, height: 900, minWidth: 1100, minHeight: 680,
+    width: 1440, height: 900, minWidth: 720, minHeight: 520,
     frame: false, backgroundColor: '#ffffff', show: false, icon: nativeImage.createFromPath(icoPath()),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true },
   });
   mainWin.loadURL(baseUrl);
-  mainWin.once('ready-to-show', () => mainWin.show());
+  mainWin.once('ready-to-show', () => { applyZoom(); mainWin.show(); });
+  mainWin.webContents.on('did-finish-load', applyZoom);
+  mainWin.on('resize', applyZoom);
   mainWin.on('close', (e) => {
     if (background && !app.isQuitting) { e.preventDefault(); mainWin.hide(); }
     else { app.isQuitting = true; }
