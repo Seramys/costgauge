@@ -40,19 +40,19 @@ function applyZoom() {
     const w = mainWin.getContentSize()[0] || DESIGN_W;
     const z = Math.min(2, Math.max(0.3, w / DESIGN_W)); // 严格等比：窗口宽/1440
     mainWin.webContents.setZoomFactor(z);
+    console.log('[CGZOOM]', w, z);
   } catch (e) {}
 }
 
 function createMain() {
   mainWin = new BrowserWindow({
-    width: 1440, height: 900, minWidth: 640, minHeight: 460,
+    width: parseInt(process.env.CG_W || '1440'), height: 900, minWidth: 480, minHeight: 420,
     frame: false, backgroundColor: '#ffffff', show: false, icon: nativeImage.createFromPath(icoPath()),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true },
   });
   mainWin.loadURL(baseUrl);
-  mainWin.once('ready-to-show', () => { applyZoom(); mainWin.show(); });
-  mainWin.webContents.on('did-finish-load', applyZoom);
-  mainWin.on('resize', applyZoom);
+  mainWin.once('ready-to-show', () => mainWin.show());
+  // 主窗口不做整页缩放（等比缩放只用于托盘面板，见 showPanel）
   mainWin.on('close', (e) => {
     if (background && !app.isQuitting) { e.preventDefault(); mainWin.hide(); }
     else { app.isQuitting = true; }
@@ -84,19 +84,32 @@ function togglePanel() {
   if (panelWin && !panelWin.isDestroyed() && panelWin.isVisible()) { panelWin.hide(); return; }
   showPanel();
 }
+// 托盘面板按屏幕尺寸自适应：宽度取屏幕宽的 26%，内容按 388 设计基准等比缩放到该宽度
+const PANEL_DESIGN_W = 388;
+function panelDims() {
+  const wa = screen.getPrimaryDisplay().workArea;
+  const W = Math.round(Math.max(380, Math.min(680, wa.width * 0.26)));
+  const H = Math.round(Math.min(wa.height - 60, W * 2.32));
+  return { wa, W, H };
+}
 function showPanel() {
+  const { wa, W, H } = panelDims();
   if (!panelWin || panelWin.isDestroyed()) {
     panelWin = new BrowserWindow({
-      width: 388, height: 580, frame: false, resizable: false, alwaysOnTop: true, skipTaskbar: true,
+      width: W, height: H, frame: false, resizable: false, alwaysOnTop: true, skipTaskbar: true,
       show: false, backgroundColor: '#F6F6F3', icon: nativeImage.createFromPath(icoPath()),
       webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true },
     });
     panelWin.loadURL(baseUrl + '/?panel=1');
+    const zoomPanel = () => { try { panelWin.webContents.setZoomFactor(W / PANEL_DESIGN_W); } catch (e) {} };
+    panelWin.webContents.on('did-finish-load', zoomPanel);
     panelWin.on('blur', () => { if (panelWin && !panelWin.isDestroyed() && !app.isQuitting) panelWin.hide(); });
     panelWin.on('close', (e) => { if (!app.isQuitting) { e.preventDefault(); if (panelWin && !panelWin.isDestroyed()) panelWin.hide(); } });
+  } else {
+    panelWin.setSize(W, H);
+    try { panelWin.webContents.setZoomFactor(W / PANEL_DESIGN_W); } catch (e) {}
   }
-  const d = screen.getPrimaryDisplay().workArea;
-  panelWin.setPosition(d.x + d.width - 388 - 14, d.y + d.height - 580 - 14);
+  panelWin.setPosition(wa.x + wa.width - W - 14, wa.y + wa.height - H - 14);
   panelWin.show(); panelWin.focus();
 }
 
