@@ -1,0 +1,9 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "desktop-serve",
+      "url": "http://127.0.0.1:50871"
+    }
+  ]
+}

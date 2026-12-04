@@ -1,0 +1,216 @@
+/* ============================================================
+   Meter 品牌主题层
+   paper  : 纯白印刷感（默认）
+   frost  : 浅灰底板 + 纯白卡片（参考后台工作台）
+   grid   : 全白 + 零圆角 + 黑色选中块（工程网格）
+   ============================================================ */
+
+:root,
+html[data-theme="paper"]{
+  --bg:#FFFFFF;
+  --panel:#FFFFFF;
+  --panel-2:#FAFAF9;
+  --side:#FFFFFF;
+  --head-bg:rgba(255,255,255,.88);
+  --hover:#F7F7F4;
+  --subtle:#FBFBF9;
+  --line:#ECECE8;
+  --line-soft:#F4F4F1;
+  --line-strong:#D9D9D3;
+  --ink:#121212;
+  --ink-2:#3D3D3A;
+  --muted:#75756F;
+  --muted-2:#A3A39C;
+  --accent:#C2410C;
+  --accent-soft:#FDF3EC;
+  --accent-line:#F0D3C2;
+  --primary:#121212;
+  --primary-hover:#000000;
+  --nav-on-bg:#FBFBF9;
+  --nav-on-ink:#121212;
+  --nav-on-bar:#C2410C;
+  --nav-on-ring:none;
+  --radius:5px;
+  --radius-sm:4px;
+  --card-shadow:none;
+  --kpis-shadow:none;
+  --table-head:#FBFBF9;
+  --grid-line:transparent;
+  --num-weight:600;
+}
+
+html[data-theme="frost"]{
+  --bg:#F4F5F7;
+  --panel:#FFFFFF;
+  --panel-2:#FAFAFC;
+  --side:#FFFFFF;
+  --head-bg:rgba(255,255,255,.84);
+  --hover:#F2F2F7;
+  --subtle:#F7F7FA;
+  --line:#E6E7EC;
+  --line-soft:#F0F1F5;
+  --line-strong:#D5D7DF;
+  --ink:#17181D;
+  --ink-2:#3E4048;
+  --muted:#747782;
+  --muted-2:#A4A7B1;
+  --accent:#5454D4;
+  --accent-soft:#EEEEFB;
+  --accent-line:#D6D6F5;
+  --primary:#17181D;
+  --primary-hover:#0C0D12;
+  --nav-on-bg:#EEEEFB;
+  --nav-on-ink:#3F3FBF;
+  --nav-on-bar:transparent;
+  --nav-on-ring:none;
+  --radius:10px;
+  --radius-sm:8px;
+  --card-shadow:0 1px 2px rgba(20,20,40,.045);
+  --kpis-shadow:0 1px 2px rgba(20,20,40,.045);
+  --table-head:#FAFAFC;
+  --grid-line:transparent;
+  --num-weight:600;
+}
+
+html[data-theme="grid"]{
+  --bg:#FFFFFF;
+  --panel:#FFFFFF;
+  --panel-2:#FCFCFD;
+  --side:#FFFFFF;
+  --head-bg:rgba(255,255,255,.92);
+  --hover:#F7F8FA;
+  --subtle:#FAFBFC;
+  --line:#ECEEF2;
+  --line-soft:#F4F5F7;
+  --line-strong:#DCE0E6;
+  --ink:#0D0F14;
+  --ink-2:#3A3F4A;
+  --muted:#737A87;
+  --muted-2:#A6ADB8;
+  --accent:#1F4BFF;
+  --accent-soft:#EEF2FF;
+  --accent-line:#D5DEFF;
+  --primary:#0D0F14;
+  --primary-hover:#000000;
+  --nav-on-bg:#0D0F14;
+  --nav-on-ink:#FFFFFF;
+  --nav-on-bar:transparent;
+  --nav-on-ring:none;
+  --radius:2px;
+  --radius-sm:2px;
+  --card-shadow:none;
+  --kpis-shadow:none;
+  --table-head:#FAFBFC;
+  --grid-line:#F1F3F6;
+  --num-weight:500;
+}
+
+/* ---------- 面板与底板 ---------- */
+body{background:var(--bg);transition:background .22s ease,color .22s ease}
+.top,.card,.kpis,.btn,.iconbtn,.tag,.input,.select,.copybtn,.drawer,.omni-box,.pull,.kbd,.step b,.sw i{
+  background:var(--panel);
+}
+.main{background:var(--bg)}
+.side{background:var(--side);border-right:1px solid var(--line)}
+.page-head{background:var(--head-bg)}
+.searchbtn{background:var(--subtle)}
+.seg .ind{background:var(--panel);border-color:var(--line-strong)}
+.card{border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--card-shadow)}
+.kpis{border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--kpis-shadow)}
+.card,.kpis,.btn,.iconbtn,.tag,.input,.select,.searchbtn,.seg,.nav{
+  transition:background .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .15s cubic-bezier(.22,1,.36,1);
+}
+.tbl th{background:var(--table-head);border-bottom:1px solid var(--line-soft)}
+.tbl td{border-bottom:1px solid var(--line-soft)}
+.tbl tbody tr:hover,.row:hover,.searchbtn:hover,.iconbtn:hover{background:var(--hover)}
+
+/* ---------- 侧栏选中态：三套品牌差异的核心 ---------- */
+.nav.on{
+  background:var(--nav-on-bg);
+  color:var(--nav-on-ink);
+  box-shadow:var(--nav-on-ring);
+}
+.nav.on svg{color:var(--nav-on-ink)}
+.nav.on::before{background:var(--nav-on-bar)}
+html[data-theme="frost"] .nav.on{border:1px solid var(--accent-line)}
+html[data-theme="frost"] .nav.on::before{display:none}
+html[data-theme="grid"] .nav.on::before{display:none}
+html[data-theme="grid"] .nav.on svg{color:#FFFFFF}
+
+/* ---------- 按钮与强调 ---------- */
+.btn.primary,.btn.primary:hover{background:var(--primary);border-color:var(--primary)}
+.btn.primary:hover{background:var(--primary-hover)}
+.btn.accent,.btn.accent:hover{background:var(--accent);border-color:var(--accent)}
+.btn.accent:hover{filter:brightness(.94)}
+.tag.acc{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.nav .nbadge{background:var(--accent)}
+.nav .nbadge.new{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+.iconbtn .dot{background:var(--accent)}
+.avatar{background:var(--ink);color:#fff}
+
+/* ---------- 数字与排版 ---------- */
+.kpi .v,.sum,.big,.p-hero .amt{font-weight:var(--num-weight)}
+.mono,.kbd,.navlabel{letter-spacing:.01em}
+html[data-theme="grid"] .navlabel{font-family:var(--mono);font-size:9px;letter-spacing:.16em}
+html[data-theme="grid"] .page-head h1{letter-spacing:-.03em}
+html[data-theme="paper"] .page-head h1{letter-spacing:-.035em}
+html[data-theme="frost"] .page-head h1{letter-spacing:-.02em}
+
+/* ---------- 卡片 hover：高级感靠位移与线，不靠重阴影 ---------- */
+.card{will-change:transform}
+.card:hover{border-color:var(--line-strong)}
+
+/* ---------- 主题切换器 ---------- */
+.themeSw{display:flex;align-items:center;gap:5px;padding:0 4px}
+.themeSw button{
+  width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.14);
+  transition:transform .15s cubic-bezier(.22,1,.36,1),box-shadow .2s ease;
+}
+.themeSw button:active{transform:scale(.86)}
+.themeSw button[data-theme="paper"]{background:#FFFFFF}
+.themeSw button[data-theme="frost"]{background:#5454D4}
+.themeSw button[data-theme="grid"]{background:#1F4BFF}
+.themeSw button.on{box-shadow:0 0 0 1.5px var(--ink),0 0 0 3.5px var(--panel)}
+
+/* ---------- Frost 的层次强化 ---------- */
+html[data-theme="frost"] .page{padding:0 28px 56px}
+html[data-theme="frost"] .card-h{background:var(--panel)}
+html[data-theme="frost"] .card{border-color:transparent}
+html[data-theme="frost"] .card:hover{border-color:var(--line)}
+html[data-theme="frost"] .kpis{border-color:transparent}
+html[data-theme="frost"] .kpi{border-right-color:var(--line-soft)}
+
+/* ---------- Grid 的硬朗细节 ---------- */
+html[data-theme="grid"] .card-h{padding:10px 14px;border-bottom-color:var(--line)}
+html[data-theme="grid"] .kpi{padding:13px 15px 12px}
+html[data-theme="grid"] .page-head{border-bottom-color:var(--line)}
+html[data-theme="grid"] .tag{border-radius:2px}
+html[data-theme="grid"] .btn{border-radius:3px}
+html[data-theme="grid"] .kpis{border-color:var(--line-strong)}
+
+/* ---------- Paper 的印刷感 ---------- */
+html[data-theme="paper"] .page-head h1{font-weight:600}
+html[data-theme="paper"] .card-h h3{letter-spacing:.005em}
+html[data-theme="paper"] .kpi .v{letter-spacing:-.04em}
+html[data-theme="paper"] .side{border-right-color:var(--line)}
+html[data-theme="paper"] .nav.on{box-shadow:inset 0 0 0 1px var(--line-soft)}
+
+/* 滚动条与焦点统一 */
+.main::-webkit-scrollbar-thumb{background:var(--line-strong);border-color:var(--panel)}
+.side::-webkit-scrollbar-thumb{background:var(--line-strong)}
+::selection{background:var(--accent-soft);color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ---------- 个人版热力图 ---------- */
+.heat.wide{
+  grid-auto-flow:column;
+  grid-template-rows:repeat(7,10px);
+  grid-template-columns:repeat(12,1fr);
+  gap:3px;
+}
+.heat.wide i{aspect-ratio:auto;height:10px;border-radius:2px}
+.heat i.l1{background:var(--accent);opacity:.12}
+.heat i.l2{background:var(--accent);opacity:.26}
+.heat i.l3{background:var(--accent);opacity:.46}
+.heat i.l4{background:var(--accent);opacity:.78}
+.heat-x{grid-template-columns:repeat(7,1fr)}
+.heat-x.wide{grid-template-columns:repeat(12,1fr)}

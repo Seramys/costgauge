@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1280px;height:400px;overflow:hidden}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(900px 460px at 85% -20%,#F0F0F3 0%,rgba(240,240,243,0) 60%),linear-gradient(180deg,#FFFFFF 0%,#F7F7F9 100%);
+    color:#0F0F0D;position:relative}
+  body::before{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(#00000005 1px,transparent 1px),linear-gradient(90deg,#00000005 1px,transparent 1px);
+    background-size:34px 34px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+  .wrap{position:absolute;inset:0;display:flex;align-items:center;gap:40px;padding:0 72px}
+  .left{flex:1;min-width:0}
+  .brand{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+  .owlic{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,.12))}
+  .brand b{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .brand span{display:block;font-size:11px;letter-spacing:.34em;color:#9a9aa2;text-transform:uppercase;margin-top:8px;font-weight:700}
+  h1{font-size:40px;line-height:1.16;font-weight:780;letter-spacing:-.03em;margin-bottom:14px}
+  h1 em{font-style:normal;color:#111;border-bottom:5px solid #111;padding-bottom:2px}
+  .sub{font-size:15.5px;color:#55555c;line-height:1.6;max-width:620px;margin-bottom:22px}
+  .chips{display:flex;gap:9px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:999px;background:#fff;border:1px solid #E4E4EA;font-size:12.5px;font-weight:650;color:#2b2b31;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .chip .d{width:7px;height:7px;border-radius:50%;background:#111}
+  .right{width:360px;height:300px;flex:none;position:relative;display:grid;place-items:center}
+  .owlbig{width:300px;height:300px;object-fit:contain;filter:drop-shadow(0 26px 44px rgba(0,0,0,.16))}
+  .ring{position:absolute;width:300px;height:300px;border-radius:50%;border:1px dashed #D8D8DE}
+</style></head>
+<body><div class="wrap">
+  <div class="left">
+    <div class="brand"><img class="owlic" src="file:///E:/idea/meter/docs/assets/brand/logo-owl-trans.png"><div><b>CostGauge</b><span>AI Cost Governance</span></div></div>
+    <h1>看得清每一分 <em>AI 成本</em><br>管得住每一个 Agent</h1>
+    <div class="sub">自托管的 AI 用量采集与成本治理平台 —— 43 个编码工具自动采数，按人 / 项目 / 模型拆账，团队预算、告警、对账、策略、审计一条龙。</div>
+    <div class="chips"><span class="chip"><i class="d"></i>个人成本治理</span><span class="chip"><i class="d"></i>团队预算与席位</span><span class="chip"><i class="d"></i>只采元数据</span></div>
+  </div>
+  <div class="right"><div class="ring"></div><img class="owlbig" src="file:///E:/idea/meter/docs/assets/brand/logo-owl-trans.png"></div>
+</div></body></html>

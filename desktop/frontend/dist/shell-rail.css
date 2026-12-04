@@ -1,0 +1,137 @@
+/* ============================================================
+   Shell A · Rail / 全屏可折叠分组侧栏
+   侧栏从顶到底贯穿，顶部是产品名 + 收缩按钮
+   展开 240px：一级域纯文字分组 + 二级页签
+   收缩 64px：只留一级域首字
+   ============================================================ */
+.app{
+  grid-template-columns:240px minmax(0,1fr);
+  grid-template-rows:48px minmax(0,1fr) 26px;
+  transition:grid-template-columns .34s cubic-bezier(.22,1,.36,1);
+}
+.app.side-collapsed{grid-template-columns:64px minmax(0,1fr)}
+
+/* ---------- 侧栏贯穿全高 ---------- */
+.side{
+  grid-column:1;grid-row:1/3;
+  display:flex;flex-direction:column;min-height:0;padding:0;
+  border-right:1px solid var(--line);background:var(--side);
+  overflow:hidden;
+}
+.side-brand{
+  flex:none;height:48px;display:flex;align-items:center;gap:9px;padding:0 10px;
+  border-bottom:1px solid var(--line);transition:padding .34s cubic-bezier(.22,1,.36,1);
+}
+.side-brand .logo{display:grid;place-items:center;color:var(--ink);flex:none}
+.side-brand b{flex:1;font-size:13.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.side-toggle{width:26px;height:26px;flex:none;border-radius:5px}
+.side-toggle svg{transition:transform .32s cubic-bezier(.22,1,.36,1)}
+.app.side-collapsed .side-toggle svg{transform:rotate(180deg)}
+.side-nav{
+  flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
+  padding:10px 8px 12px;transition:padding .34s cubic-bezier(.22,1,.36,1);
+}
+.side-nav::-webkit-scrollbar{width:4px}
+.side-nav::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:2px}
+.side-foot{
+  flex:none;height:34px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;border-top:1px solid var(--line);font-size:10px;color:var(--muted-2);
+}
+.side-foot a:hover{color:var(--ink-2)}
+
+.app.side-collapsed .side-brand{
+  height:auto;flex-direction:column;padding:10px 0 8px;gap:6px;
+}
+.app.side-collapsed .side-brand b{display:none}
+.app.side-collapsed .side-nav{padding:8px 4px}
+.app.side-collapsed .side-foot{display:none}
+
+/* ---------- 右侧列 ---------- */
+.top{
+  grid-column:2;grid-row:1;height:48px;padding:0 18px 0 16px;gap:14px;
+  background:var(--panel);border-bottom:1px solid var(--line);
+}
+.top-mid{flex:1;display:flex;justify-content:center}
+.searchbtn{max-width:500px;margin:0 auto}
+.top-right{gap:7px}
+.main{grid-column:2;grid-row:2;min-width:0}
+.status{grid-column:1/-1;grid-row:3}
+.page{max-width:1580px;padding:0 34px 60px}
+.page-head{padding:22px 0 16px}
+.page-head h1{font-size:21px}
+
+/* ---------- 一级域：纯文字 ---------- */
+.navgroup{position:relative;margin-bottom:9px}
+.navgroup-h{
+  position:relative;display:flex;align-items:center;gap:8px;width:100%;height:26px;padding:0 8px;
+  border-radius:5px;color:var(--muted-2);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  transition:background .18s,color .18s;
+}
+.navgroup-h:hover{background:var(--hover);color:var(--muted)}
+.glabel{flex:1;text-align:left;white-space:nowrap}
+.gshort{display:none;font-size:12px;letter-spacing:0;font-weight:500;color:var(--ink-2);text-transform:none}
+.gchev{flex:none;color:var(--muted-2);transition:transform .26s cubic-bezier(.22,1,.36,1)}
+.navgroup.collapsed .gchev{transform:rotate(-90deg)}
+.navgroup.has-active .glabel{color:var(--ink-2)}
+
+.navgroup-b{
+  display:grid;grid-template-rows:1fr;
+  transition:grid-template-rows .28s cubic-bezier(.22,1,.36,1);
+}
+.navgroup.collapsed .navgroup-b{grid-template-rows:0fr}
+.navgroup-in{
+  min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:1px;padding:3px 0 2px;
+}
+.nav{
+  height:32px;padding:0 9px;gap:9px;border-radius:6px;font-size:12.5px;
+  transition:background .16s,color .16s;
+}
+.nav:hover{background:var(--hover)}
+.nav.on{background:var(--nav-on-bg);color:var(--nav-on-ink);box-shadow:none}
+.nav.on::before{left:0;top:7px;bottom:7px;width:2px;border-radius:2px;background:var(--nav-on-bar)}
+.nav.on svg{color:var(--nav-on-ink)}
+.nav .nbadge{transform:scale(.92);transform-origin:right center}
+html[data-theme="frost"] .nav.on{border:0}
+
+/* ---------- 收缩态 ---------- */
+.app.side-collapsed .navgroup{margin-bottom:5px;display:flex;justify-content:center}
+.app.side-collapsed .navgroup-h{width:42px;height:36px;padding:0;justify-content:center;border-radius:7px}
+.app.side-collapsed .glabel,
+.app.side-collapsed .gchev{display:none}
+.app.side-collapsed .gshort{display:block}
+.app.side-collapsed .navgroup-b{display:none}
+.app.side-collapsed .navgroup.has-active .navgroup-h{background:var(--nav-on-bg)}
+.app.side-collapsed .navgroup.has-active .navgroup-h::before{
+  content:"";position:absolute;left:-4px;top:8px;bottom:8px;width:2px;border-radius:2px;
+  background:var(--nav-on-bar);
+}
+.app.side-collapsed .navgroup-h:hover::after{
+  content:attr(data-label);position:absolute;left:50px;top:50%;transform:translateY(-50%);
+  background:var(--panel);border:1px solid var(--line);color:var(--ink);
+  font-size:11px;line-height:1;letter-spacing:.02em;text-transform:none;
+  padding:6px 9px;border-radius:5px;white-space:nowrap;
+  box-shadow:0 8px 20px -12px rgba(0,0,0,.28);z-index:60;pointer-events:none;
+}
+
+@media (max-width:980px){
+  .app,.app.side-collapsed{grid-template-columns:minmax(0,1fr)}
+  .side{
+    position:fixed;left:0;top:0;bottom:26px;width:240px;z-index:55;
+    transform:translateX(-100%);transition:transform .3s cubic-bezier(.22,1,.36,1);
+  }
+  .side.on{transform:none}
+  .app.side-collapsed .side-brand{height:48px;flex-direction:row;padding:0 10px;gap:9px}
+  .app.side-collapsed .side-brand b{display:block}
+  .app.side-collapsed .glabel,
+  .app.side-collapsed .gchev{display:inline}
+  .app.side-collapsed .gshort{display:none}
+  .app.side-collapsed .navgroup{justify-content:flex-start;margin-bottom:9px}
+  .app.side-collapsed .navgroup-h{width:100%;height:26px;justify-content:flex-start;padding:0 8px;border-radius:5px}
+  .app.side-collapsed .navgroup-b{display:grid}
+  .app.side-collapsed .navgroup-h:hover::after{display:none}
+  .side-toggle{display:none}
+  .menubtn{display:grid}
+  .top{grid-column:1/-1;grid-row:1;padding-left:14px}
+  .main{grid-column:1/-1;grid-row:2}
+  .top-mid{display:none}
+}

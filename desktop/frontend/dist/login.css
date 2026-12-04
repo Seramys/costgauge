@@ -1,0 +1,137 @@
+/* ============================================================
+   Meter · 登录页
+   与主控制台同一套设计 token：暖白/暖灰、细线、轻影、大字负字距
+   ============================================================ */
+body.login-body{
+  margin:0;padding:0;overflow:auto;
+  background:var(--canvas);color:var(--ink);
+  font-family:var(--font);font-size:13px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+.login-shell{
+  min-height:100vh;max-width:1240px;margin:0 auto;
+  padding:26px 44px 22px;
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:24px;
+}
+.login-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.login-brand{display:flex;align-items:center;gap:10px}
+.login-brand .logo{
+  width:34px;height:34px;border-radius:11px;background:var(--ink);color:#fff;
+  display:grid;place-items:center;box-shadow:0 6px 14px rgba(15,15,13,.16);
+}
+.login-brand b{font-size:14px;font-weight:650;letter-spacing:-.02em}
+.login-brand .brand-sub{font-size:9.5px;color:var(--muted-2);letter-spacing:.12em;text-transform:uppercase;margin-left:2px}
+.login-env{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;color:var(--muted-2)}
+.login-env i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(11,143,90,.1)}
+
+.login-main{
+  display:grid;grid-template-columns:minmax(0,1.15fr) 400px;
+  gap:64px;align-items:center;padding:24px 0 12px;
+}
+
+.login-intro{animation:loginRise .62s cubic-bezier(.22,.61,.36,1) both}
+.login-intro .eyebrow{margin-bottom:16px}
+.login-intro h1{
+  font-size:clamp(38px,4.4vw,56px);font-weight:650;letter-spacing:-.055em;
+  line-height:1.04;margin:0;color:var(--ink);
+}
+.login-intro h1 em{font-style:normal;color:var(--muted-2)}
+.login-intro>p{margin:18px 0 0;max-width:470px;font-size:13px;line-height:1.7;color:var(--muted)}
+.login-points{
+  list-style:none;margin:28px 0 0;padding:0;max-width:500px;
+  border-top:1px solid var(--line);
+}
+.login-points li{
+  display:flex;gap:16px;align-items:baseline;
+  padding:13px 2px;border-bottom:1px solid var(--line);
+  font-size:12px;color:var(--muted);
+}
+.login-points b{
+  width:40px;flex:none;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted-2);font-weight:650;
+}
+.login-stat{display:flex;gap:34px;margin-top:30px}
+.login-stat span{display:block;font-size:9.5px;color:var(--muted-2);letter-spacing:.02em}
+.login-stat b{display:block;font-size:20px;font-weight:650;letter-spacing:-.035em;margin-top:4px;color:var(--ink)}
+
+.login-card{
+  width:100%;background:var(--panel);border:1px solid var(--line);
+  border-radius:22px;box-shadow:var(--shadow-md);
+  padding:30px 28px 24px;
+  animation:loginRise .62s cubic-bezier(.22,.61,.36,1) .08s both;
+}
+.login-card-head .eyebrow{margin-bottom:9px}
+.login-card h2{font-size:24px;font-weight:650;letter-spacing:-.04em;line-height:1.15;margin:0}
+.login-card-head p{margin:6px 0 0;font-size:11.5px;color:var(--muted-2)}
+
+.login-note{
+  margin-top:14px;padding:9px 11px;border-radius:9px;
+  background:var(--accent-soft);border:1px solid var(--accent-line);
+  color:var(--ink-2);font-size:11px;line-height:1.5;
+}
+.login-note[hidden]{display:none}
+
+.field{display:block;margin-top:16px}
+.field>span{display:block;font-size:10.5px;font-weight:600;color:var(--muted-2);letter-spacing:.01em}
+.field input{
+  width:100%;height:42px;margin-top:6px;padding:0 12px;
+  border:1px solid var(--line);border-radius:11px;
+  background:var(--panel-2);color:var(--ink);font-size:13px;
+  outline:0;transition:background .18s,border-color .18s,box-shadow .18s;
+}
+.field input::placeholder{color:var(--muted-2)}
+.field input:focus{background:var(--panel);border-color:var(--line-strong);box-shadow:0 0 0 4px rgba(15,15,13,.035)}
+.field-row{position:relative}
+.field-row input{padding-right:58px}
+.field-eye{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  height:28px;padding:0 9px;border-radius:8px;
+  font-size:10.5px;color:var(--muted);background:transparent;
+}
+.field-eye:hover{background:var(--hover);color:var(--ink)}
+
+.login-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.check{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}
+.check input{width:14px;height:14px;accent-color:var(--ink)}
+.mini-link{font-size:11px;color:var(--muted-2);text-decoration:none}
+.mini-link:hover{color:var(--ink)}
+.login-error{min-height:16px;margin-top:8px;font-size:11px;color:var(--red);line-height:1.4}
+.login-submit{width:100%;height:42px;margin-top:4px}
+.login-submit[disabled]{opacity:.6;cursor:default}
+
+.login-divider{display:flex;align-items:center;gap:12px;margin:18px 0 14px;color:var(--muted-2);font-size:10px}
+.login-divider::before,.login-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.login-sso{width:100%;height:42px;justify-content:center;color:var(--ink-2)}
+
+.login-foot{margin-top:18px;text-align:center;font-size:11px;color:var(--muted-2)}
+.login-foot a{color:var(--ink-2);text-decoration:none;margin-left:5px;font-weight:500}
+.login-foot a:hover{text-decoration:underline}
+
+.login-bottom{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding-top:16px;border-top:1px solid var(--line);
+  font-size:10px;color:var(--muted-2);
+}
+.login-bottom .kbd{font-size:9.5px}
+
+@keyframes loginRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media (max-width:980px){
+  .login-shell{padding:20px 24px 18px}
+  .login-main{grid-template-columns:minmax(0,1fr) 380px;gap:36px}
+  .login-intro h1{font-size:40px}
+  .login-stat{gap:24px}
+}
+@media (max-width:820px){
+  .login-main{grid-template-columns:minmax(0,1fr);gap:28px;align-items:start;padding-top:8px}
+  .login-intro>p,.login-points,.login-stat{display:none}
+  .login-intro h1{font-size:34px}
+  .login-card{max-width:420px}
+  .login-bottom span:nth-child(2){display:none}
+}
+@media (max-width:520px){
+  .login-shell{padding:16px}
+  .login-brand .brand-sub,.login-env{display:none}
+  .login-bottom span:last-child{display:none}
+}

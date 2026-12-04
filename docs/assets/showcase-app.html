@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1500px}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(1000px 620px at 50% -12%, #EBEEF5 0%, rgba(235,238,245,0) 60%),
+      radial-gradient(900px 600px at 100% 120%, #F0EEF4 0%, rgba(240,238,244,0) 55%),
+      linear-gradient(180deg,#F8F9FC,#EEF0F5);
+    padding:64px 0 72px;display:flex;flex-direction:column;align-items:center}
+  body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(#00000005 1px,transparent 1px),linear-gradient(90deg,#00000005 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);pointer-events:none}
+  .win{width:1240px;border-radius:16px;overflow:hidden;background:#fff;position:relative;z-index:1;
+    box-shadow:0 40px 90px -40px rgba(20,26,60,.5),0 18px 40px -24px rgba(20,26,60,.35),0 0 0 1px rgba(20,26,60,.06)}
+  .bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;background:linear-gradient(180deg,#F3F4F7,#ECEDF1);border-bottom:1px solid #E2E3E9}
+  .bar .d{width:12px;height:12px;border-radius:50%}
+  .bar .r{background:#FF5F57}.bar .y{background:#FEBC2E}.bar .g{background:#28C840}
+  .bar .t{flex:1;text-align:center;font-size:12px;color:#9a9aa2;font-weight:600;letter-spacing:.02em}
+  .shot{display:block;width:100%}
+  .cap{margin-top:22px;font-size:13px;color:#8a8a92;letter-spacing:.01em;position:relative;z-index:1}
+</style></head><body>
+  <div class="win">
+    <div class="bar"><span class="d r"></span><span class="d y"></span><span class="d g"></span><span class="t" id="tt">CostGauge</span></div>
+    <img class="shot" id="shot" alt="">
+  </div>
+  <div class="cap" id="cap"></div>
+<script>
+  const q=new URLSearchParams(location.search);
+  const img=q.get('img')||'overview.png';
+  document.getElementById('shot').src='file:///D:/dev-cache/meter-test/shots3/'+img;
+  const title=q.get('title')||''; document.getElementById('tt').textContent=title?('CostGauge — '+title):'CostGauge';
+  document.getElementById('cap').textContent=q.get('cap')||'';
+</script>
+</body></html>

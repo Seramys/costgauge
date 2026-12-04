@@ -1,0 +1,44 @@
+{
+  "name": "costgauge-desktop",
+  "version": "0.4.1",
+  "description": "CostGauge desktop shell (Electron, multi-window)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "author": "CostGauge",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.costgauge.desktop",
+    "productName": "CostGauge",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "appicon.ico",
+      "meter-desktop.exe"
+    ],
+    "extraResources": [],
+    "win": {
+      "target": "nsis",
+      "icon": "appicon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "include": "build/installer.nsh",
+      "shortcutName": "CostGauge"
+    }
+  }
+}

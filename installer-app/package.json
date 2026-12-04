@@ -1,0 +1,17 @@
+{
+  "name": "costgauge-installer",
+  "version": "0.4.1",
+  "main": "main.js",
+  "author": "CostGauge",
+  "license": "Apache-2.0",
+  "build": {
+    "appId": "com.costgauge.installer",
+    "productName": "CostGauge Setup",
+    "electronVersion": "45.6.0",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "index.html", "uninstall.html"],
+    "extraResources": [{ "from": "../desktop-electron/dist/win-unpacked", "to": "payload" }],
+    "win": { "target": "portable", "icon": "../desktop-electron/appicon.ico" },
+    "portable": { "artifactName": "CostGauge-Setup-${version}.exe" }
+  }
+}

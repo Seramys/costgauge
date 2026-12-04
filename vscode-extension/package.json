@@ -1,0 +1,62 @@
+{
+  "name": "meter-vscode",
+  "displayName": "Meter · AI 成本治理",
+  "description": "在 VS Code / Cursor 中查看今日 AI 成本、项目与模型拆账，并接入团队工作区。",
+  "version": "0.1.0",
+  "publisher": "meter-dev",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["ai", "cost", "claude", "cursor", "codex", "meter"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "meter.refresh", "title": "Meter: 刷新用量" },
+      { "command": "meter.scan", "title": "Meter: 扫描本地用量" },
+      { "command": "meter.openDashboard", "title": "Meter: 打开仪表盘" },
+      { "command": "meter.guardInstall", "title": "Meter: 安装 Guard" }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "meter",
+          "title": "Meter",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "meter": [
+        {
+          "id": "meter.sidebar",
+          "name": "AI 成本",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Meter",
+      "properties": {
+        "meter.binaryPath": {
+          "type": "string",
+          "default": "meter",
+          "description": "meter 可执行文件路径（默认从 PATH 或工作区 bin/ 查找）"
+        },
+        "meter.refreshSeconds": {
+          "type": "number",
+          "default": 60,
+          "description": "状态栏自动刷新间隔（秒），0 表示关闭"
+        },
+        "meter.period": {
+          "type": "string",
+          "default": "month",
+          "enum": ["today", "week", "month", "30d", "6m", "life"],
+          "description": "侧边栏默认统计周期"
+        }
+      }
+    }
+  }
+}

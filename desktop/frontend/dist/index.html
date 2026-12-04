@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 窗口标题栏配色：Edge --app 模式的标题栏跟随 theme-color，与页面背景保持一致 -->
+<meta name="theme-color" content="#FFFFFF">
+<title>CostGauge · AI 成本治理</title>
+<link rel="stylesheet" href="console.css?v=3">
+<link rel="stylesheet" href="themes.css?v=3">
+<link rel="stylesheet" href="shell-rail.css?v=3">
+<link rel="stylesheet" href="refine.css?v=13">
+</head>
+<body data-shell="rail">
+
+<div class="app">
+  <aside class="side" id="side"></aside>
+
+  <div class="content">
+    <header class="top">
+      <button class="iconbtn menubtn" id="menubtn" aria-label="菜单">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <div class="ws-block">
+        <div class="eyebrow">工作区</div>
+        <div class="ws-line">
+          <b>本地工作区</b>
+          <span class="ws-meta"><i></i>本地 · 未接入</span>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <button class="iconbtn press" id="omniBtn" title="搜索 ⌘K">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+        </button>
+        <button class="iconbtn press" id="refreshBtn" title="同步（R）">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        </button>
+        <button class="iconbtn press" id="bellBtn" title="告警">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10 20h4"/></svg>
+          <span class="dot"></span>
+        </button>
+        <div class="more-wrap">
+          <button class="iconbtn press" id="moreBtn" title="外观与设置">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+          </button>
+          <div class="more-menu" id="moreMenu">
+            <div class="eyebrow">外观</div>
+            <div class="themeSw" id="themeSw" aria-label="品牌主题">
+              <button data-theme="paper" class="on" title="Paper · 暖白印刷"></button>
+              <button data-theme="frost" title="Frost · 冷灰工作台"></button>
+              <button data-theme="grid" title="Grid · 工程网格"></button>
+            </div>
+            <button class="more-item" data-page="settings">设置与导出</button>
+          </div>
+        </div>
+        <div class="user-wrap">
+          <button class="avatar press" id="avatarBtn" title="账户">用</button>
+          <div class="user-menu" id="userMenu">
+            <div class="um-head">
+              <span class="um-avatar">用</span>
+              <div><b>本地用户</b><span>未接入服务端</span></div>
+            </div>
+            <button class="um-item" data-act="profile">个人信息</button>
+            <button class="um-item" data-act="switch">切换账号</button>
+            <button class="um-item danger" data-act="logout">退出登录</button>
+          </div>
+        </div>
+        <div class="winbar" id="winbar">
+          <button class="winbtn" id="winMin" title="最小化">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+          </button>
+          <button class="winbtn" id="winMax" title="最大化 / 还原">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>
+          </button>
+          <button class="winbtn winbtn-close" id="winClose" title="关闭">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="topnav" id="topnav" aria-label="一级导航"></nav>
+    <nav class="subnav" id="subnav" aria-label="二级导航"></nav>
+
+    <main class="main" id="main">
+      <div class="pull" id="pull">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        <span id="pullTxt">下拉刷新</span>
+      </div>
+      <div id="view"></div>
+    </main>
+
+    <footer class="status">
+      <div class="live"><i></i><span id="stConn">采集正常</span></div>
+      <span id="stSync">未同步</span>
+      <span class="mono" style="font-size:9.5px">只采元数据，不读取会话内容</span>
+      <div class="sp"><span>v0.4.1</span><span><span class="kbd">⌘K</span> 命令</span><span id="stClock" class="num">14:21</span></div>
+    </footer>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-h">
+    <button class="iconbtn press" id="drawerBack" style="width:26px;height:26px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div><div class="tt" id="drawerTitle">详情</div><div class="sub" id="drawerSub"></div></div>
+    <button class="iconbtn press" id="drawerClose" style="margin-left:auto;width:26px;height:26px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="drawer-b" id="drawerBody"></div>
+</aside>
+
+<div class="omni" id="omni">
+  <div class="omni-bg" id="omniBg"></div>
+  <div class="omni-box">
+    <div class="omni-in">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#797970" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+      <input id="omniInput" placeholder="跳转页面、搜索成员或项目…" autocomplete="off">
+      <span class="kbd">ESC</span>
+    </div>
+    <div class="omni-list" id="omniList"></div>
+    <div class="omni-f"><span>↑↓ 选择</span><span>↵ 打开</span><span class="spacer"></span><span>只搜索本地元数据</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="ok">✓</span><span id="toastTxt">已完成</span></div>
+<script src="console.js?v=23"></script>
+<script src="live.js?v=4"></script>
+<script src="live-team.js?v=1"></script>
+</body>
+</html>

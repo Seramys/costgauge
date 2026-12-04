@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  button{-webkit-appearance:none;appearance:none;font-family:inherit}
+  ::-webkit-scrollbar{width:0;height:0;display:none}
+  html,body{width:760px;height:540px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#0F0F0D;background:transparent}
+  .win{display:flex;width:760px;height:540px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 24px 70px -20px rgba(0,0,0,.45)}
+  /* 左侧品牌栏 */
+  .brand{width:266px;flex:none;background:linear-gradient(180deg,#101013,#1b1b20);color:#fff;position:relative;padding:24px 22px;display:flex;flex-direction:column;-webkit-app-region:drag}
+  .brand::after{content:"";position:absolute;inset:0;background-image:radial-gradient(500px 300px at 80% -10%,rgba(201,154,91,.18),transparent 60%);pointer-events:none}
+  .b-top{display:flex;align-items:center;gap:11px;z-index:1}
+  .b-owl{width:52px;height:52px;border-radius:14px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+  .b-owl img{width:40px;height:40px;object-fit:contain}
+  .b-name b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em}
+  .b-name span{display:block;font-size:10px;letter-spacing:.26em;color:#9a9aa2;text-transform:uppercase;margin-top:3px;font-weight:700}
+  .b-hero{flex:1;display:flex;flex-direction:column;justify-content:center;z-index:1}
+  .b-hero h2{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-bottom:10px}
+  .b-hero h2 em{font-style:normal;color:#E7B98A}
+  .b-hero p{font-size:12px;color:#b9b9c2;line-height:1.7}
+  .b-foot{font-size:10.5px;color:#77777f;z-index:1;display:flex;justify-content:space-between}
+  /* 右侧内容 */
+  .main{flex:1;display:flex;flex-direction:column;min-width:0;background:#fff}
+  .tb{height:44px;flex:none;display:flex;align-items:center;justify-content:flex-end;padding:0 12px;-webkit-app-region:drag;gap:4px}
+  .tb button{-webkit-app-region:no-drag;width:30px;height:26px;border:0;background:transparent;color:#8a8a92;border-radius:7px;cursor:pointer;font-size:13px}
+  .tb button:hover{background:#f1f1f4;color:#0F0F0D}
+  .tb .x:hover{background:#E81123;color:#fff}
+  .body{flex:1;padding:6px 34px 24px;display:flex;flex-direction:column;min-height:0}
+  .step{flex:1;display:none;flex-direction:column;min-height:0}
+  .step.on{display:flex}
+  h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+  .sub{font-size:12.5px;color:#6b6b64;margin-bottom:22px}
+  .lbl{font-size:11px;font-weight:700;color:#3c3c36;margin-bottom:7px}
+  .drow{display:flex;gap:8px;margin-bottom:10px}
+  .drow input{flex:1;height:40px;border:1px solid #E2E2E8;border-radius:10px;padding:0 12px;font-size:13px;color:#0F0F0D;background:#FBFBFD;outline:none}
+  .drow input:focus{border-color:#0F0F0D;background:#fff}
+  .drow button{height:40px;padding:0 14px;border:1px solid #E2E2E8;background:#fff;border-radius:10px;font-size:12.5px;font-weight:650;cursor:pointer}
+  .drow button:hover{background:#f5f5f7}
+  .meta{font-size:11px;color:#a3a39c;margin-bottom:18px}
+  .opt{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid #ECECF1;border-radius:12px;margin-bottom:10px}
+  .opt .t b{font-size:13px;font-weight:650;display:block}
+  .opt .t span{font-size:10.5px;color:#a3a39c}
+  .sw{width:42px;height:24px;border-radius:99px;background:#E0E0E6;border:0;position:relative;cursor:pointer;transition:background .18s;flex:none}
+  .sw i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .18s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  .sw.on{background:#0F0F0D}.sw.on i{left:20px}
+  .foot{margin-top:auto;display:flex;justify-content:flex-end;gap:10px;padding-top:14px}
+  .btn{height:42px;padding:0 22px;border-radius:11px;font-size:13.5px;font-weight:700;cursor:pointer;border:1px solid #E2E2E8;background:#fff}
+  .btn.primary{background:#0F0F0D;color:#fff;border-color:#0F0F0D}
+  .btn.primary:hover{opacity:.9}
+  .btn.ghost:hover{background:#f5f5f7}
+  /* 进度 */
+  .prog-wrap{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .pbar{height:10px;border-radius:99px;background:#EFEFF3;overflow:hidden;margin:16px 0 12px}
+  .pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C99A5B,#0F0F0D);border-radius:99px;transition:width .2s}
+  .pct{font-size:12px;color:#6b6b64}
+  /* 完成 */
+  .done-ico{width:64px;height:64px;border-radius:50%;background:#0B8F5A;color:#fff;display:grid;place-items:center;font-size:30px;margin:8px 0 16px}
+  .err{font-size:12px;color:#C92A2A;margin-top:10px}
+</style></head>
+<body>
+  <div class="win">
+    <div class="brand">
+      <div class="b-top">
+        <div class="b-owl"><img src="file:///E:/idea/meter/docs/assets/brand/logo-owl-trans.png" alt=""></div>
+        <div class="b-name"><b>CostGauge</b><span>AI Cost Governance</span></div>
+      </div>
+      <div class="b-hero">
+        <h2>看得清每一分<br><em>AI 成本</em>，管得住每一个 Agent</h2>
+        <p>自托管的 AI 用量采集与成本治理平台。43 个编码工具自动采数，按人/项目/模型拆账，团队预算、告警、对账、策略、审计一条龙。</p>
+      </div>
+      <div class="b-foot"><span>CostGauge 0.4.1</span><span>Apache-2.0</span></div>
+    </div>
+
+    <div class="main">
+      <div class="tb"><button id="min">—</button><button class="x" id="x">✕</button></div>
+      <div class="body">
+
+        <div class="step on" id="s-setup">
+          <h1>安装 CostGauge</h1>
+          <div class="sub">选择一个文件夹来安装，默认安装到非系统盘（D 盘）。</div>
+          <div class="lbl">安装位置</div>
+          <div class="drow"><input id="dir" spellcheck="false"><button id="browse">浏览(B)…</button></div>
+          <div class="meta" id="meta">所需空间约 386 MB · 版本 0.4.1</div>
+          <div class="opt"><div class="t"><b>创建桌面快捷方式</b><span>在桌面放置 CostGauge 图标</span></div><button class="sw on" id="sw-desktop"><i></i></button></div>
+          <div class="opt"><div class="t"><b>开机自动启动</b><span>登录后常驻托盘</span></div><button class="sw" id="sw-start"><i></i></button></div>
+          <div class="foot"><button class="btn ghost" id="cancel">取消</button><button class="btn primary" id="installBtn">安装(I)</button></div>
+        </div>
+
+        <div class="step" id="s-installing">
+          <h1>正在安装…</h1>
+          <div class="sub">正在把 CostGauge 写入目标目录，并创建快捷方式。</div>
+          <div class="prog-wrap">
+            <div class="pbar"><i id="pbar"></i></div>
+            <div class="pct" id="pct">0%</div>
+            <div class="err" id="err"></div>
+          </div>
+        </div>
+
+        <div class="step" id="s-done">
+          <div class="done-ico">✓</div>
+          <h1>安装完成</h1>
+          <div class="sub">CostGauge 已安装成功，现在可以开始使用了。</div>
+          <div class="foot"><button class="btn ghost" id="doneClose">完成</button><button class="btn primary" id="launch">立即启动 →</button></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+<script>
+  const $ = id => document.getElementById(id);
+  const api = window.installer || null;
+  let exe = '';
+  const show = id => { ['s-setup','s-installing','s-done'].forEach(s => $(s).classList.toggle('on', s === id)); };
+  // 开关
+  ['sw-desktop','sw-start'].forEach(id => $(id).addEventListener('click', () => $(id).classList.toggle('on')));
+  // 默认目录
+  (async () => {
+    let d = 'D:\\Program Files\\CostGauge';
+    if (api && api.defaultDir) { try { d = await api.defaultDir(); } catch (e) {} }
+    $('dir').value = d;
+  })();
+  $('browse')?.addEventListener('click', async () => {
+    if (api && api.chooseDir) { const p = await api.chooseDir($('dir').value); if (p) $('dir').value = p; }
+  });
+  $('x').addEventListener('click', () => api ? api.close() : window.close());
+  $('min').addEventListener('click', () => api && api.minimize());
+  $('cancel').addEventListener('click', () => api ? api.close() : window.close());
+  $('doneClose').addEventListener('click', () => api ? api.close() : window.close());
+  $('launch').addEventListener('click', () => { if (api && exe) api.launch(exe); api ? api.close() : window.close(); });
+  if (api && api.onProgress) api.onProgress(p => { $('pbar').style.width = p + '%'; $('pct').textContent = p + '%'; });
+  $('installBtn').addEventListener('click', async () => {
+    const dir = $('dir').value.trim();
+    if (!dir) { return; }
+    show('s-installing');
+    const opts = { dir, desktop: $('sw-desktop').classList.contains('on'), autostart: $('sw-start').classList.contains('on') };
+    if (!api) { // 预览无桥接：模拟
+      let p = 0; const t = setInterval(() => { p = Math.min(100, p + 12); $('pbar').style.width = p + '%'; $('pct').textContent = p + '%'; if (p >= 100) { clearInterval(t); show('s-done'); } }, 120); return;
+    }
+    const r = await api.install(opts);
+    if (r && r.ok) { exe = r.exe; show('s-done'); } else { $('err').textContent = (r && r.error) || '安装失败'; }
+  });
+</script>
+</body></html>

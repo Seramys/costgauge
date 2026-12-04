@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meter · 登录</title>
+<link rel="stylesheet" href="console.css?v=3">
+<link rel="stylesheet" href="themes.css?v=3">
+<link rel="stylesheet" href="refine.css?v=3">
+<link rel="stylesheet" href="login.css?v=1">
+</head>
+<body class="login-body">
+
+<div class="login-shell">
+  <header class="login-top">
+    <div class="login-brand">
+      <span class="logo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21"/><circle cx="12" cy="12" r="5.4"/><path d="M12 9.2v3l1.9 1.3"/></svg>
+      </span>
+      <b>Meter</b>
+      <span class="brand-sub">Cost Console</span>
+    </div>
+    <div class="login-env"><i></i>本地部署 · v0.4.1</div>
+  </header>
+
+  <main class="login-main">
+    <section class="login-intro">
+      <div class="eyebrow">AI COST GOVERNANCE</div>
+      <h1>把每一笔<br>AI 支出<em>看清楚</em></h1>
+      <p>按团队、项目、模型与会话拆账。只采集元数据，不读取提示词、代码与模型回复。</p>
+      <ul class="login-points">
+        <li><b>接入</b><span>42 个工具适配，5 分钟完成首次同步</span></li>
+        <li><b>治理</b><span>预算、策略与异常在同一处闭环</span></li>
+        <li><b>对账</b><span>月底账单与本地用量逐条核对</span></li>
+      </ul>
+      <div class="login-stat">
+        <div><span>本月已采集</span><b class="num">4,430</b></div>
+        <div><span>覆盖工具</span><b class="num">12</b></div>
+        <div><span>预算准确率</span><b class="num">98.6%</b></div>
+      </div>
+    </section>
+
+    <section class="login-card">
+      <div class="login-card-head">
+        <div class="eyebrow">SIGN IN</div>
+        <h2>登录工作区</h2>
+        <p>使用企业邮箱或 SSO 登录</p>
+      </div>
+
+      <div class="login-note" id="loginNote" hidden></div>
+
+      <form id="loginForm" novalidate>
+        <label class="field">
+          <span>工作邮箱</span>
+          <input id="email" type="email" placeholder="name@company.com" autocomplete="username">
+        </label>
+        <label class="field">
+          <span>密码</span>
+          <div class="field-row">
+            <input id="password" type="password" placeholder="至少 8 位" autocomplete="current-password">
+            <button type="button" class="field-eye" id="eyeBtn">显示</button>
+          </div>
+        </label>
+        <div class="login-row">
+          <label class="check"><input type="checkbox" id="remember" checked><span>保持登录</span></label>
+          <a class="mini-link" href="#" onclick="return false">忘记密码？</a>
+        </div>
+        <div class="login-error" id="loginError"></div>
+        <button class="btn primary login-submit" type="submit" id="submitBtn">登录</button>
+      </form>
+
+      <div class="login-divider"><span>或</span></div>
+
+      <button class="btn login-sso" id="ssoBtn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.6-3 7.7-7 9.5-4-1.8-7-4.9-7-9.5V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        使用企业 SSO 登录
+      </button>
+
+      <div class="login-foot"><span>还没有账号？</span><a href="#" onclick="return false">联系管理员开通</a></div>
+    </section>
+  </main>
+
+  <footer class="login-bottom">
+    <span>Meter · 只采元数据，不读取会话内容</span>
+    <span>登录后可用 <span class="kbd">⌘K</span> 命令面板</span>
+    <span class="mono">local · 127.0.0.1</span>
+  </footer>
+</div>
+
+<script src="login.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{width:1320px;background:#F7F8FC;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#0F0F0D;padding:34px}
+  h1{font-size:23px;font-weight:780;letter-spacing:-.02em;margin-bottom:4px}
+  .lead{font-size:13px;color:#6b6b64;margin-bottom:8px}
+  .names{font-size:12px;color:#8a8a82;margin-bottom:22px}
+  .names b{color:#C2410C}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .cell{background:#fff;border:1px solid #ECECF3;border-radius:20px;padding:22px 20px;box-shadow:0 18px 50px -34px rgba(20,24,60,.35);text-align:center}
+  .num{display:inline-flex;width:24px;height:24px;border-radius:7px;background:#0F0F0D;color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-bottom:10px}
+  .stage{padding:16px;border-radius:14px;background:radial-gradient(120% 120% at 30% 0%,#EEF3FF 0%,#F6F8FD 55%,#FBFBFE 100%);margin-bottom:14px}
+  .big{width:132px;height:132px;filter:drop-shadow(0 14px 26px rgba(70,90,200,.18))}
+  .sizes{display:flex;justify-content:center;gap:12px;align-items:flex-end;margin-bottom:12px}
+  .sizes figure{display:flex;flex-direction:column;align-items:center;gap:5px}
+  .sizes figcaption{font-size:9px;color:#a3a39c}
+  .lock{display:flex;align-items:center;justify-content:center;gap:10px}
+  .lock .wg{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .lock .wg i{font-style:normal;color:#5B6CFF}
+  .lock .sub{font-size:8.5px;letter-spacing:.24em;color:#a3a39c;text-transform:uppercase;font-weight:650}
+  .cap{font-size:11.5px;color:#8a8a82;margin-top:12px;line-height:1.5}
+</style></head>
+<body>
+  <h1>CostGauge · Logo 方案（3 选 1）</h1>
+  <div class="lead">风格沿用参考图：扁平、圆角、渐变 + 星光；主题 = 成本 + 计量仪表（"gauge"）。下排为 48 / 32 / 24 / 16px 可读性。</div>
+  <div class="names">备选名：<b>CostGauge</b>（0 重名，推荐） · CostScope（13） · CostLens（85） · Meterly（61）</div>
+  <div class="grid">
+
+    <!-- 1: 仪表盘 + 指针 + 星光 -->
+    <div class="cell">
+      <span class="num">1</span>
+      <div class="stage">
+        <svg class="big" viewBox="0 0 96 96" fill="none">
+          <defs><linearGradient id="g1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#57C7F0"/><stop offset=".55" stop-color="#5B7CFA"/><stop offset="1" stop-color="#8B6CF6"/></linearGradient></defs>
+          <path d="M20 66 A28 28 0 0 1 76 66" stroke="#E6ECFB" stroke-width="9.5" stroke-linecap="round" fill="none"/>
+          <path d="M20 66 A28 28 0 0 1 69 42" stroke="url(#g1)" stroke-width="9.5" stroke-linecap="round" fill="none"/>
+          <circle cx="48" cy="66" r="6" fill="#2B2F45"/>
+          <line x1="48" y1="66" x2="64" y2="52" stroke="#2B2F45" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M72 28 l2.6 6.2 6.2 2.6 -6.2 2.6 -2.6 6.2 -2.6 -6.2 -6.2 -2.6 6.2 -2.6 z" fill="#5B7CFA"/>
+        </svg>
+      </div>
+      <div class="sizes" data-i="1"></div>
+      <div class="lock"><svg width="38" height="38" viewBox="0 0 96 96" fill="none">
+        <path d="M20 66 A28 28 0 0 1 76 66" stroke="#E6ECFB" stroke-width="9.5" stroke-linecap="round" fill="none"/>
+        <path d="M20 66 A28 28 0 0 1 69 42" stroke="url(#g1)" stroke-width="9.5" stroke-linecap="round" fill="none"/>
+        <circle cx="48" cy="66" r="6" fill="#2B2F45"/><line x1="48" y1="66" x2="64" y2="52" stroke="#2B2F45" stroke-width="3.8" stroke-linecap="round"/>
+        <path d="M72 28 l2.6 6.2 6.2 2.6 -6.2 2.6 -2.6 6.2 -2.6 -6.2 -6.2 -2.6 6.2 -2.6 z" fill="#5B7CFA"/>
+      </svg><div><div class="wg">Cost<i>Gauge</i></div><div class="sub">AI Cost Governance</div></div></div>
+      <div class="cap">仪表盘 + 指针，最直白地表达「计量」，辨识度高</div>
+    </div>
+
+    <!-- 2: 窗口卡片 + 仪表 -->
+    <div class="cell">
+      <span class="num">2</span>
+      <div class="stage">
+        <svg class="big" viewBox="0 0 96 96" fill="none">
+          <defs><linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7EA6FF"/><stop offset="1" stop-color="#A98BFB"/></linearGradient></defs>
+          <rect x="11" y="17" width="74" height="62" rx="15" fill="#FFFFFF" stroke="#2B2F45" stroke-width="3.4"/>
+          <line x1="15" y1="33.5" x2="81" y2="33.5" stroke="#2B2F45" stroke-width="2" opacity="0.28"/>
+          <circle cx="23" cy="25.2" r="2.6" fill="#FF6B6B"/><circle cx="32" cy="25.2" r="2.6" fill="#FFC24B"/><circle cx="41" cy="25.2" r="2.6" fill="#39D98A"/>
+          <path d="M28 68 A20 20 0 0 1 68 68" stroke="#E6ECFB" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <path d="M28 68 A20 20 0 0 1 63 54" stroke="url(#g2)" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <circle cx="48" cy="68" r="4.2" fill="#2B2F45"/><line x1="48" y1="68" x2="59" y2="58" stroke="#2B2F45" stroke-width="3" stroke-linecap="round"/>
+          <path d="M74 26 l2.2 5.4 5.4 2.2 -5.4 2.2 -2.2 5.4 -2.2 -5.4 -5.4 -2.2 5.4 -2.2 z" fill="url(#g2)"/>
+        </svg>
+      </div>
+      <div class="sizes" data-i="2"></div>
+      <div class="lock"><svg width="38" height="38" viewBox="0 0 96 96" fill="none">
+        <rect x="11" y="17" width="74" height="62" rx="15" fill="#FFFFFF" stroke="#2B2F45" stroke-width="3.4"/>
+        <line x1="15" y1="33.5" x2="81" y2="33.5" stroke="#2B2F45" stroke-width="2" opacity="0.28"/>
+        <circle cx="23" cy="25.2" r="2.6" fill="#FF6B6B"/><circle cx="32" cy="25.2" r="2.6" fill="#FFC24B"/><circle cx="41" cy="25.2" r="2.6" fill="#39D98A"/>
+        <path d="M28 68 A20 20 0 0 1 68 68" stroke="#E6ECFB" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M28 68 A20 20 0 0 1 63 54" stroke="url(#g2)" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <circle cx="48" cy="68" r="4.2" fill="#2B2F45"/><line x1="48" y1="68" x2="59" y2="58" stroke="#2B2F45" stroke-width="3" stroke-linecap="round"/>
+        <path d="M74 26 l2.2 5.4 5.4 2.2 -5.4 2.2 -2.2 5.4 -2.2 -5.4 -5.4 -2.2 5.4 -2.2 z" fill="url(#g2)"/>
+      </svg><div><div class="wg">Cost<i>Gauge</i></div><div class="sub">AI Cost Governance</div></div></div>
+      <div class="cap">窗口卡片 + 仪表，最贴参考图，兼顾「控制台」气质</div>
+    </div>
+
+    <!-- 3: 上涨柱 + 量弧 + 星光 -->
+    <div class="cell">
+      <span class="num">3</span>
+      <div class="stage">
+        <svg class="big" viewBox="0 0 96 96" fill="none">
+          <defs><linearGradient id="g3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7EA6FF"/><stop offset="1" stop-color="#8B6CF6"/></linearGradient></defs>
+          <rect x="20" y="58" width="11" height="22" rx="3.4" fill="url(#g3)"/>
+          <rect x="36" y="46" width="11" height="34" rx="3.4" fill="url(#g3)"/>
+          <rect x="52" y="34" width="11" height="46" rx="3.4" fill="url(#g3)"/>
+          <rect x="68" y="48" width="9" height="32" rx="3.2" fill="url(#g3)" opacity=".55"/>
+          <path d="M18 40 A34 34 0 0 1 80 40" stroke="#5B7CFA" stroke-width="3" stroke-linecap="round" fill="none" opacity=".45" stroke-dasharray="2 7"/>
+          <path d="M30 24 l2.6 6.2 6.2 2.6 -6.2 2.6 -2.6 6.2 -2.6 -6.2 -6.2 -2.6 6.2 -2.6 z" fill="#5B7CFA"/>
+        </svg>
+      </div>
+      <div class="sizes" data-i="3"></div>
+      <div class="lock"><svg width="38" height="38" viewBox="0 0 96 96" fill="none">
+        <rect x="20" y="58" width="11" height="22" rx="3.4" fill="url(#g3)"/><rect x="36" y="46" width="11" height="34" rx="3.4" fill="url(#g3)"/><rect x="52" y="34" width="11" height="46" rx="3.4" fill="url(#g3)"/><rect x="68" y="48" width="9" height="32" rx="3.2" fill="url(#g3)" opacity=".55"/>
+        <path d="M18 40 A34 34 0 0 1 80 40" stroke="#5B7CFA" stroke-width="3" stroke-linecap="round" fill="none" opacity=".45" stroke-dasharray="2 7"/>
+        <path d="M30 24 l2.6 6.2 6.2 2.6 -6.2 2.6 -2.6 6.2 -2.6 -6.2 -6.2 -2.6 6.2 -2.6 z" fill="#5B7CFA"/>
+      </svg><div><div class="wg">Cost<i>Gauge</i></div><div class="sub">AI Cost Governance</div></div></div>
+      <div class="cap">上涨柱状 + 量程弧，强调「成本增长可测」，最有活力</div>
+    </div>
+
+  </div>
+<script>
+  document.querySelectorAll('.sizes').forEach(box=>{
+    const icon=box.closest('.cell').querySelector('.stage .big').cloneNode(true);
+    [48,32,24,16].forEach(sz=>{
+      const f=document.createElement('figure');
+      const s=icon.cloneNode(true); s.removeAttribute('class'); s.setAttribute('width',sz); s.setAttribute('height',sz); s.style.filter='none';
+      const c=document.createElement('figcaption'); c.textContent=sz+'px';
+      f.appendChild(s); f.appendChild(c); box.appendChild(f);
+    });
+  });
+</script>
+</body></html>

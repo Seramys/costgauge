@@ -1,0 +1,20 @@
+# 构建产物 / 依赖 / 安装包（不入库）
+bin/
+*.exe
+*.syso
+desktop-electron/node_modules/
+desktop-electron/dist/
+installer-app/node_modules/
+installer-app/dist/
+**/node_modules/
+**/.cache/
+generated-images/
+*.log
+.DS_Store
+Thumbs.db
+
+# 本地测试与数据（data lives in ~/.meter / D:\dev-cache）
+meter-test/
+*.events.jsonl
+events.jsonl
+server-data/*~
