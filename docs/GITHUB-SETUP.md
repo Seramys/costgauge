@@ -65,14 +65,14 @@ git push -u origin main
 
 ## 5. 发布 Release（强烈建议）
 
-- Releases → Draft a new release → Tag `v0.4.1` → 标题 `CostGauge v0.4.1 — 个人 + 团队成本治理`。
-- 上传资产：`installer-app/dist/CostGauge-Setup-0.4.1.exe`（Windows 安装包）、`bin/meter`、`bin/meterd`。
+- Releases → Draft a new release → Tag `v0.1.0` → 标题 `CostGauge v0.1.0 — 个人 + 团队成本治理`。
+- 上传资产：`installer-app/dist/CostGauge-Setup-0.1.0.exe`（Windows 安装包）、`bin/meter`、`bin/meterd`。
 - 勾选 Set as latest release。
 
 ## 6. 曝光小贴士
 
 - Topics 齐全 + Social preview（横幅）是搜索与分享点击的第一杠杆。
-- README 已用「美化窗口框截图 + 与 codeburn 差异表」增强说服力（差异化卖点：团队治理/RBAC/自托管）。
+- README 已用美化窗口框截图 + 产品故事叙述增强说服力（卖点：个人省钱 + 团队治理 / RBAC / 自托管）。
 - 提交到 Awesome 列表：awesome-claude-code、awesome-llmops、awesome-finops、awesome-go。
 - 发一条带 3~4 张美化截图的推文，正文带 `#LLM #FinOps #ClaudeCode` 并 @ 相关社区。
 - 可选 Star History 徽章：

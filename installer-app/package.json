@@ -1,6 +1,6 @@
 {
   "name": "costgauge-installer",
-  "version": "0.4.1",
+  "version": "0.1.0",
   "main": "main.js",
   "author": "CostGauge",
   "license": "Apache-2.0",

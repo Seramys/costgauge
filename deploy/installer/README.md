@@ -24,7 +24,7 @@ cd ..\..\deploy\installer
 .\build.ps1
 ```
 
-产物：`deploy\installer\output\CostGauge-Setup-0.4.1.exe`
+产物：`deploy\installer\output\CostGauge-Setup-0.1.0.exe`
 
 ## 特性
 

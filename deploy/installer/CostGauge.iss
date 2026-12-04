@@ -1,7 +1,7 @@
 ﻿[Setup]
 AppName=CostGauge
-AppVersion=0.4.1
-AppVerName=CostGauge 0.4.1
+AppVersion=0.1.0
+AppVerName=CostGauge 0.1.0
 AppPublisher=CostGauge
 AppPublisherURL=https://github.com/Seramys/costgauge
 AppSupportURL=https://github.com/Seramys/costgauge
@@ -9,7 +9,7 @@ DefaultDirName={code:GetDefaultDir}
 DefaultGroupName=CostGauge
 DisableProgramGroupPage=yes
 OutputDir=output
-OutputBaseFilename=CostGauge-Setup-0.4.1
+OutputBaseFilename=CostGauge-Setup-0.1.0
 SetupIconFile=assets\appicon.ico
 UninstallDisplayIcon={app}\meter-desktop.exe
 WizardImageFile=assets\wizard-large.bmp
