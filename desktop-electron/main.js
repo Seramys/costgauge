@@ -83,7 +83,15 @@ function createTray() {
   ]);
   tray.setContextMenu(menu);
   // 左键点击：Magpie 式弹出独立面板窗口（多窗口）
-  tray.on('click', () => togglePanel());
+  // 仅当主窗口已关闭(隐藏到托盘)时，点托盘图标才弹面板；主窗口开着则只聚焦主窗口
+  tray.on('click', () => {
+    if (mainWin && !mainWin.isDestroyed() && mainWin.isVisible()) {
+      if (mainWin.isMinimized()) mainWin.restore();
+      mainWin.focus();
+      return;
+    }
+    togglePanel();
+  });
 }
 
 function togglePanel() {
