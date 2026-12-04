@@ -136,7 +136,13 @@ ipcMain.handle('settings:set', (e, v) => { background = !!v; persist(); return t
 ipcMain.handle('panel:open', () => { showPanel(); });
 ipcMain.handle('win:showmain', () => { showMain(); });
 
+// 单实例锁：只允许一个 CostGauge 实例，避免多个托盘/旧实例弹出错误面板
+const __mainLock = app.requestSingleInstanceLock();
+if (!__mainLock) { app.quit(); }
+app.on('second-instance', () => { try { showMain(); } catch (e) {} });
+
 app.whenReady().then(async () => {
+  if (!__mainLock) return;
   try { app.setAppUserModelId('com.costgauge.desktop'); } catch (e) {}
   loadSettings();
   try { await startBackend(); } catch (e) { console.error('backend start failed', e); }
