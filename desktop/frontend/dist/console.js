@@ -199,7 +199,7 @@ const ROLE_ALLOW = {
   member: new Set(['overview','usage','sessions','prs','spend','models','optimize','plans','compare','settings']),
   finance: new Set(['overview','spend','budgets','reconcile','audit','plans','settings','compare'])
 };
-function allowed(id){ return ROLE === 'admin' || (ROLE_ALLOW[ROLE] ? ROLE_ALLOW[ROLE].has(id) : true); }
+function allowed(id){ if (id === 'panel') return true; return ROLE === 'admin' || (ROLE_ALLOW[ROLE] ? ROLE_ALLOW[ROLE].has(id) : true); }
 const IS_PANEL = (function(){ try { return new URLSearchParams(location.search).get('panel') === '1'; } catch(e){ return false; } })();
 
 const TITLES = {

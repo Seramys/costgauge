@@ -45,14 +45,20 @@ function applyZoom() {
 }
 
 function createMain() {
+  // 主窗口按设备工作区自适应：小屏铺满、大屏到一个合适尺寸；布局随之响应式渲染
+  const wa = screen.getPrimaryDisplay().workArea;
+  const w = Math.min(1600, wa.width - 24);
+  const h = Math.min(980, wa.height - 24);
   mainWin = new BrowserWindow({
-    width: parseInt(process.env.CG_W || '1440'), height: 900, minWidth: 480, minHeight: 420,
+    width: w, height: h, minWidth: 480, minHeight: 420, center: true,
     frame: false, backgroundColor: '#ffffff', show: false, icon: nativeImage.createFromPath(icoPath()),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true },
   });
   mainWin.loadURL(baseUrl);
-  mainWin.once('ready-to-show', () => mainWin.show());
-  // 主窗口不做整页缩放（等比缩放只用于托盘面板，见 showPanel）
+  mainWin.once('ready-to-show', () => {
+    mainWin.show();
+    if (process.env.CG_SHOW_PANEL) setTimeout(() => { try { showPanel(); } catch (e) {} }, 1500);
+  });
   mainWin.on('close', (e) => {
     if (background && !app.isQuitting) { e.preventDefault(); mainWin.hide(); }
     else { app.isQuitting = true; }
@@ -100,10 +106,11 @@ function showPanel() {
       show: false, backgroundColor: '#F6F6F3', icon: nativeImage.createFromPath(icoPath()),
       webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true },
     });
+    console.log('[CGPANEL] load', baseUrl + '/?panel=1');
     panelWin.loadURL(baseUrl + '/?panel=1');
     const zoomPanel = () => { try { panelWin.webContents.setZoomFactor(W / PANEL_DESIGN_W); } catch (e) {} };
     panelWin.webContents.on('did-finish-load', zoomPanel);
-    panelWin.on('blur', () => { if (panelWin && !panelWin.isDestroyed() && !app.isQuitting) panelWin.hide(); });
+    panelWin.on('blur', () => { if (panelWin && !panelWin.isDestroyed() && !app.isQuitting && !process.env.CG_SHOW_PANEL) panelWin.hide(); });
     panelWin.on('close', (e) => { if (!app.isQuitting) { e.preventDefault(); if (panelWin && !panelWin.isDestroyed()) panelWin.hide(); } });
   } else {
     panelWin.setSize(W, H);
