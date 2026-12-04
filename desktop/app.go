@@ -62,6 +62,7 @@ func (a *App) startup(ctx context.Context) {
 	pricing.Init(config.Dir())
 	showMainWindowWhenReady()
 	startTray(a)
+	startAutoScan()
 }
 
 func (a *App) Version() string { return cli.Version }

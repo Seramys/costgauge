@@ -245,4 +245,28 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wait);
   else wait();
+
+  /* 自动刷新：窗口可见、无输入聚焦时每 45s 拉最新快照；
+     仅在事件/调用数变化时重渲染，并保留滚动位置——无需手动刷新。 */
+  let __autoSig = '';
+  async function autoRefresh() {
+    if (document.hidden) return;
+    const ae = document.activeElement;
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.isContentEditable)) return;
+    try {
+      const snap = await getSnap(PERIODS[state.range] || state.range);
+      const sig = (snap.events || 0) + '|' + ((snap.summary && snap.summary.calls) || 0) + '|' + snap.label;
+      if (sig === __autoSig) return;
+      __autoSig = sig;
+      const m = document.getElementById('main');
+      const sc = m ? m.scrollTop : 0;
+      apply(snap);
+      state.budgets = D.budgets.map(b => ({ ...b }));
+      render(false);
+      if (m) m.scrollTop = sc;
+    } catch (e) {}
+  }
+  setInterval(autoRefresh, 45000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) autoRefresh(); });
+  window.addEventListener('focus', autoRefresh);
 })();
