@@ -38,14 +38,14 @@ function applyZoom() {
   if (!mainWin || mainWin.isDestroyed()) return;
   try {
     const w = mainWin.getContentSize()[0] || DESIGN_W;
-    const z = Math.max(0.5, Math.min(1.7, w / DESIGN_W));
+    const z = Math.min(2, Math.max(0.3, w / DESIGN_W)); // 严格等比：窗口宽/1440
     mainWin.webContents.setZoomFactor(z);
   } catch (e) {}
 }
 
 function createMain() {
   mainWin = new BrowserWindow({
-    width: 1440, height: 900, minWidth: 720, minHeight: 520,
+    width: 1440, height: 900, minWidth: 640, minHeight: 460,
     frame: false, backgroundColor: '#ffffff', show: false, icon: nativeImage.createFromPath(icoPath()),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true },
   });

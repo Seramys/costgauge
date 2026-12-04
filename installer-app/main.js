@@ -8,7 +8,10 @@ let win = null;
 const IS_PACKAGED = app.isPackaged;
 const ARGS = process.argv.slice(1);
 const ARGJOIN = process.argv.join(' ');
-const IS_UNINSTALL = ARGS.includes('--uninstall') || ARGJOIN.includes('--uninstall');
+// 便携版解压后 execPath 是临时路径，原始 exe 名从 PORTABLE_EXECUTABLE_FILE 取；
+// 双击 "Uninstall CostGauge.exe" 时无参数，靠文件名含 uninstall 判定卸载模式。
+const EXEHINT = ((process.env.PORTABLE_EXECUTABLE_FILE || '') + ' ' + process.execPath + ' ' + ARGJOIN).toLowerCase();
+const IS_UNINSTALL = ARGS.includes('--uninstall') || ARGJOIN.includes('--uninstall') || EXEHINT.includes('uninstall');
 const IS_SILENT = ARGS.includes('--install-silent') || ARGJOIN.includes('--install-silent');
 
 const PAYLOAD = process.env.CG_PAYLOAD || (IS_PACKAGED
